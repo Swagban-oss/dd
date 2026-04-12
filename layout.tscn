@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://bf1u3q7a2yryc"]
+
+[ext_resource type="Texture2D" uid="uid://bwt4ou02nci26" path="res://textures/layout/Screenshot 2026-04-11 180551.png" id="1_33nha"]
+[ext_resource type="Texture2D" uid="uid://dwj7fj2dupbyu" path="res://textures/layout/Screenshot 2026-04-11 180611.png" id="2_vwgc7"]
+[ext_resource type="Texture2D" uid="uid://cs4nc7ruvd7wm" path="res://textures/layout/Screenshot 2026-04-11 180631.png" id="3_n4d3p"]
+[ext_resource type="Texture2D" uid="uid://b84buwugtfdqy" path="res://textures/layout/Screenshot 2026-04-11 180644.png" id="4_0008l"]
+[ext_resource type="Texture2D" uid="uid://cjorov65nmy34" path="res://textures/layout/Screenshot 2026-04-11 180706.png" id="5_grcli"]
+[ext_resource type="Texture2D" uid="uid://be2h1n4yx2nxj" path="res://textures/layout/Screenshot 2026-04-11 180722.png" id="6_y3muu"]
+[ext_resource type="Texture2D" uid="uid://8yrdiblm33vr" path="res://textures/layout/Screenshot 2026-04-11 180734.png" id="7_v3yi3"]
+[ext_resource type="Texture2D" uid="uid://dl6tyn0bd1kgb" path="res://textures/layout/Screenshot 2026-04-11 180751.png" id="8_x66tw"]
+
+[node name="layout" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(652, 494)
+texture = ExtResource("1_33nha")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(1753, 684)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_vwgc7")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(2654, 681)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_n4d3p")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(3553, 1085)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_0008l")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(3451.6, 3729.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_grcli")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+position = Vector2(2545.6, 3733.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_y3muu")
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+position = Vector2(1639.6, 3733.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_v3yi3")
+
+[node name="Sprite2D8" type="Sprite2D" parent="."]
+position = Vector2(-478, 2825)
+scale = Vector2(2.61, 2.61)
+texture = ExtResource("8_x66tw")

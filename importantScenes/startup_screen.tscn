@@ -1,0 +1,93 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2bxf8eshvur7"]
+
+[ext_resource type="Texture2D" uid="uid://d0yg81oyi6hd1" path="res://textures/watermark.png" id="1_3oymn"]
+[ext_resource type="Script" path="res://importantScenes/startup_screen.gd" id="1_iftnj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfxfs"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_mngdf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 1.06667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_o7yky"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i4ctq"]
+_data = {
+"RESET": SubResource("Animation_mngdf"),
+"fadein": SubResource("Animation_o7yky")
+}
+
+[node name="startupScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iftnj")
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -2
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(32.3064, 24.5678)
+theme_override_styles/panel = SubResource("StyleBoxFlat_pfxfs")
+
+[node name="watermark" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(640, 480)
+scale = Vector2(2, 2)
+texture = ExtResource("1_3oymn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="watermark"]
+libraries = {
+"": SubResource("AnimationLibrary_i4ctq")
+}
+
+[node name="Panel2" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 345.0
+offset_right = 93.0
+offset_bottom = 385.0
+scale = Vector2(32.3064, 3.6078)
+theme_override_styles/panel = SubResource("StyleBoxFlat_pfxfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(641, 345)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+position = Vector2(0, 233)
+scale = Vector2(0.5, 0.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+"": SubResource("AnimationLibrary_i4ctq")
+}

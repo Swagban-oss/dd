@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://dp1wcxkrf1rd5"]
+
+[ext_resource type="Script" path="res://debug_enemy.gd" id="1_7e775"]
+[ext_resource type="Texture2D" uid="uid://bhlw06b2aw5sv" path="res://icon.svg" id="1_vu1jw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y36mt"]
+size = Vector2(127, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dhx0"]
+size = Vector2(110, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx33s"]
+size = Vector2(158, 87)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5dc1"]
+
+[node name="debugEnemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 2
+script = ExtResource("1_7e775")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 31.5)
+shape = SubResource("RectangleShape2D_y36mt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 32)
+scale = Vector2(1, 0.5)
+texture = ExtResource("1_vu1jw")
+
+[node name="hurtbox" type="Area2D" parent="." groups=["damaging_enemies", "enemies", "grabbable_enemies"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(0, 37.5)
+shape = SubResource("RectangleShape2D_3dhx0")
+
+[node name="throwbox" type="Area2D" parent="." groups=["enemies", "enemy_killers"]]
+position = Vector2(0, 33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="throwbox"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_mx33s")
+debug_color = Color(0.984992, 0, 0.338175, 0.42)
+
+[node name="bouncebox" type="Area2D" parent="." groups=["bounce_offable_enemies"]]
+position = Vector2(0, 6)
+scale = Vector2(4.58906, 0.614181)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bouncebox"]
+shape = SubResource("RectangleShape2D_j5dc1")
+
+[connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]

@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://1rb3fqm7yntr"]
+
+[ext_resource type="Texture2D" uid="uid://bhlw06b2aw5sv" path="res://icon.svg" id="1_dmx8s"]
+[ext_resource type="Script" path="res://importantScenes/walk_warp.gd" id="1_phw1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42nte"]
+size = Vector2(101.5, 127)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lhls"]
+size = Vector2(119, 117)
+
+[node name="walk_warp" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_phw1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(-0.0799997, 1)
+shape = SubResource("RectangleShape2D_42nte")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
+position = Vector2(-2, -1.5)
+scale = Vector2(0.8125, 1.02344)
+texture = ExtResource("1_dmx8s")
+
+[node name="direction_left_reference" type="Area2D" parent="."]
+position = Vector2(-110, 0)
+
+[node name="collision" type="CollisionShape2D" parent="direction_left_reference"]
+shape = SubResource("RectangleShape2D_8lhls")
+disabled = true
+debug_color = Color(0.993291, 0, 0.246506, 0.988235)
+
+[node name="Label" type="Label" parent="direction_left_reference"]
+offset_left = -22.0
+offset_top = -10.0
+offset_right = 18.0
+offset_bottom = 13.0
+text = "-110 x"
+
+[node name="direction_right_reference" type="Area2D" parent="."]
+position = Vector2(110, 0)
+
+[node name="collision" type="CollisionShape2D" parent="direction_right_reference"]
+shape = SubResource("RectangleShape2D_8lhls")
+disabled = true
+debug_color = Color(0.993291, 0, 0.246506, 0.988235)
+
+[node name="Label" type="Label" parent="direction_right_reference"]
+offset_left = -22.0
+offset_top = -10.0
+offset_right = 18.0
+offset_bottom = 13.0
+text = "+110 x"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

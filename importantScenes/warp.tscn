@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4xfjo35oahcx"]
+
+[ext_resource type="Script" path="res://importantScenes/warp.gd" id="1_ajapv"]
+[ext_resource type="Texture2D" uid="uid://bhlw06b2aw5sv" path="res://icon.svg" id="2_86d6m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ekic0"]
+size = Vector2(47, 88)
+
+[node name="warp" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_ajapv")
+warp_zone = 1000
+warp_number = 1
+self_number = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(13.5, 34)
+shape = SubResource("RectangleShape2D_ekic0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
+scale = Vector2(-0.338381, 0.755135)
+texture = ExtResource("2_86d6m")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
