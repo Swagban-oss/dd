@@ -18,9 +18,10 @@ const I_FRAME_LENGTH = 1.0
 #cooldown before you can do another attack
 const ATTACK_COOLDOWN = 0.1
 
-const BOOST_GRACE_LENGTH = 50
+const BOOST_GRACE_LENGTH = 35
 
 var wall_bounce_time = 0
+var wall_bounce_grace = 0
 var wall_bounced = 0
 #reverses the direction the player is going in when wall bouncing
 var starting_coords : Vector2
@@ -36,6 +37,9 @@ var boost_grace : int
 #determines if the player can boost
 var can_boost := false
 var direction
+var jump_higher = 0
+var jumps = 0
+
 
 var iframes = 0.0
 
@@ -47,6 +51,7 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	
 	if not DISABLED:
 		$Label.text = str(velocity.x)
 		$Label2.text = str(run)
@@ -54,47 +59,57 @@ func _physics_process(delta: float) -> void:
 			boost_grace -= 1
 			floor_time = 0
 			air_time += 1
-			velocity += get_gravity() * delta
+			
+			if Input.is_action_pressed("ui_up") and jumps < 2:
+				jump_higher += 1
+				if jump_higher < 10:
+					velocity.y = JUMP_VELOCITY
+				else:
+					velocity += get_gravity() * delta
+			else:
+				velocity += get_gravity() * delta
+				jump_higher = 0
 		else:
 			air_time = 0
 			floor_time += 1
+			wall_bounced = 0
+			wall_bounce_grace = 0
+			wall_bounce_time = 0
+			jumps = 0
 		
-		if air_time > 50:
+		if air_time > 40:
 			can_boost = true
 		if floor_time > 15:
 			can_boost = false
 		# Handle jump.
-		if Input.is_action_just_pressed("ui_up") and is_on_floor():
-			player_state = "jump"
-			velocity.y = JUMP_VELOCITY
-		
-		
-		
+		if Input.is_action_just_pressed("ui_up"):
+			if is_on_floor():
+				player_state = "jump"
+				velocity.y = JUMP_VELOCITY
+			jumps += 1
+		#handle wall bounce
+		if Input.is_action_pressed("primary"):
+			wall_bounce_grace = 15
+		#also handle wall bounce
 		if is_on_wall():
 			if is_on_floor():
 				run = 0
 			else:
-				if run > 900:
+				if wall_bounce_grace > 0:
+					
 					wall_bounced = last_direction * -1
-				else:
-					if Input.is_action_just_pressed("ui_up"):
-						wall_bounced = last_direction * -1
+					if wall_bounce_time == 0:
+						wall_bounce_time = 15
+						velocity.y = JUMP_VELOCITY
 		
 		direction = Input.get_axis("ui_left", "ui_right")
 		
-		if is_on_floor():
-			wall_bounced = 0
-			wall_bounce_time = 0
-		
-		if wall_bounced != 0:
-			if wall_bounce_time == 0:
-				wall_bounce_time = 10
-			
+		if wall_bounced != 0 and wall_bounce_time > 0:
 			wall_bounce_movement()
 		else:
 			normal_movement()
-		print("last dir" + str(last_direction))
-		print("bounce" + str(wall_bounced))
+		#print("last dir" + str(last_direction))
+		#print("bounce" + str(wall_bounced))
 		if velocity.x == 0:
 			run = 0
 		if iframes > 0:
@@ -104,20 +119,28 @@ func _physics_process(delta: float) -> void:
 		else:
 			pass
 		move_and_slide()
-
+		
+		wall_bounce_grace -= 1
+		#
+		#$Camera2D.zoom.x = 1.3 - (run/1000)
+		#$Camera2D.zoom.y = 1.3 - (run/2000)
+		$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 1.3 - (run/3000), 0.1)
+		$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 1.3 - (run/3000), 0.1)
+		print(str(last_direction) + "last dir")
+		print(wall_bounced)
 		
 	else:
 		position = starting_coords
 		velocity = Vector2.ZERO
+	print(air_time)
 
 func is_near_wall():
 	return $RayCast2D.is_colliding()
-## ROOM LOADING STUFF
+
 
 func normal_movement():
 		if not direction == 0:
-			if is_on_floor():
-				last_direction = direction
+			last_direction = direction
 			if Input.is_action_just_pressed("run"):
 				
 				if is_on_floor():
@@ -126,21 +149,20 @@ func normal_movement():
 						
 					else:
 						if can_boost:
-							run += 600.0 
+							#run += 600.0
+							run = lerp(run, run + 600, 1)
 							velocity.x = direction * (SPEED + run)
 							boost_grace = 0
 						run += 100.0
-						print("BOOOOST!!!!!!!!!!!!!!!!!!!!!!!")
 				else:
 					if air_time > 50:
 						boost_grace = BOOST_GRACE_LENGTH
 			
 			if boost_grace > 0 and is_on_floor():
 				boost_grace = 0
-				run += 600.0
+				run = lerp(run, run + 600, 1)
 				floor_time = 51
 				velocity.x = direction * (SPEED + run)
-				print("BOOST!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 		
 		
 		if run > 0:
@@ -156,7 +178,7 @@ func normal_movement():
 					#then youre walking.
 					player_state = "walk"
 					#velocity.x = direction * (SPEED + run)
-					velocity.x = move_toward(velocity.x, direction * (SPEED + run), 10 )
+					velocity.x = move_toward(velocity.x, direction * (SPEED + run), 10)
 				else:
 					velocity.x = move_toward(velocity.x, 0, (SPEED + run))
 			#but if run is greater than 0
@@ -167,23 +189,29 @@ func normal_movement():
 				
 		#if youre in the air...
 		else:
-			#and youre running...
-			if run > 0:
-				
-				#then you cant turn in the air freely. you instead speed down in the direction youre holding
-				#if the absolute value of velocity x plus SPEED and run TIMES the direction youre holding is within the value of speed + run...
-				if abs(velocity.x + (direction * (SPEED + run))) < (SPEED + run):
-					#then add speed + run divided by 30 to velocity x
-					velocity.x += direction * (SPEED + run) / 30
-			else:
-				#otherwise, you can turn in the air freely.
-				if direction:
-					velocity.x = direction * (SPEED + run)
-				else:
-					velocity.x = move_toward(velocity.x, 0, (SPEED + run))
+			##and youre running...
+			#if run > 0:
+				#
+				##then you cant turn in the air freely. you instead speed down in the direction youre holding
+				##if the absolute value of velocity x plus SPEED and run TIMES the direction youre holding is within the value of speed + run...
+				#if abs(velocity.x + (direction * (SPEED + run))) < (SPEED + run):
+					##then add speed + run divided by 30 to velocity x
+					#velocity.x += direction * (SPEED + run) / 30
+			#else:
+				##otherwise, you can turn in the air freely.
+				#if direction:
+					#velocity.x = direction * (SPEED + run)
+				#else:
+					#velocity.x = move_toward(velocity.x, 0, (SPEED + run))
+			velocity.x = move_toward(velocity.x, direction * (SPEED + run), 40)
+
 func wall_bounce_movement():
-	print(wall_bounce_time)
-	velocity.x = wall_bounced * (SPEED + run)
+	
+	if wall_bounce_time > 0:
+		velocity.x = wall_bounced * (SPEED + run)
+		wall_bounce_grace = 0
+	else:
+		wall_bounced = 0
 	wall_bounce_time -= 1
 
 func animation():
@@ -212,9 +240,13 @@ func animation():
 			pass
 		elif player_state == "holding":
 			pass
-			
-		
-		
+
+
+
+func intro_cutscene() -> void:
+	velocity.y = 30
+	velocity.x = 1800.0
+	move_and_slide()
 
 
 
@@ -229,10 +261,7 @@ func animation():
 
 
 
-
-
-
-
+## ROOM LOADING STUFF
 
 
 

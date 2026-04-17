@@ -1,6 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://cerh8h753qily"]
+[gd_scene load_steps=4 format=3 uid="uid://cerh8h753qily"]
 
 [ext_resource type="Script" path="res://debug_level.gd" id="1_4x0ec"]
+[ext_resource type="PackedScene" uid="uid://dauvweoiy8jnr" path="res://debugLevelRooms/room_1.tscn" id="2_sk2la"]
+[ext_resource type="PackedScene" uid="uid://cku2xaks78k14" path="res://debugLevelRooms/room_2.tscn" id="3_p78wg"]
 
-[node name="gamescene" type="Node2D"]
+[node name="gamescene" type="Node2D" node_paths=PackedStringArray("first_room")]
 script = ExtResource("1_4x0ec")
+first_room = NodePath("room1")
+
+[node name="room1" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("2_sk2la")]
+position = Vector2(-54, 312)
+root_level = NodePath("..")
+self_id = 0
+
+[node name="room2" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("3_p78wg")]
+position = Vector2(4859, 4167)
+root_level = NodePath("..")
+self_id = 1
+warp_position_list = Array[Vector2]([Vector2(553, 75), Vector2(2603, -1764), Vector2(1162, 331)])

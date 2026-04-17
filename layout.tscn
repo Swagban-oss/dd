@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bf1u3q7a2yryc"]
+[gd_scene load_steps=27 format=3 uid="uid://bf1u3q7a2yryc"]
 
 [ext_resource type="Texture2D" uid="uid://bwt4ou02nci26" path="res://textures/layout/Screenshot 2026-04-11 180551.png" id="1_33nha"]
 [ext_resource type="Texture2D" uid="uid://dwj7fj2dupbyu" path="res://textures/layout/Screenshot 2026-04-11 180611.png" id="2_vwgc7"]
@@ -8,8 +8,27 @@
 [ext_resource type="Texture2D" uid="uid://be2h1n4yx2nxj" path="res://textures/layout/Screenshot 2026-04-11 180722.png" id="6_y3muu"]
 [ext_resource type="Texture2D" uid="uid://8yrdiblm33vr" path="res://textures/layout/Screenshot 2026-04-11 180734.png" id="7_v3yi3"]
 [ext_resource type="Texture2D" uid="uid://dl6tyn0bd1kgb" path="res://textures/layout/Screenshot 2026-04-11 180751.png" id="8_x66tw"]
+[ext_resource type="Texture2D" uid="uid://bxwr85d342wg2" path="res://textures/layout/Screenshot 2026-04-11 180958.png" id="9_4w6f0"]
+[ext_resource type="Texture2D" uid="uid://b5ei3a0d6nhf3" path="res://textures/layout/Screenshot 2026-04-11 181013.png" id="10_87cvp"]
+[ext_resource type="Texture2D" uid="uid://ctogxjuyc46xn" path="res://textures/layout/Screenshot 2026-04-11 181026.png" id="11_hukss"]
+[ext_resource type="Texture2D" uid="uid://txay50j182bp" path="res://textures/layout/Screenshot 2026-04-11 181039.png" id="12_4l2br"]
+[ext_resource type="Texture2D" uid="uid://ds03fjvbo578p" path="res://textures/layout/Screenshot 2026-04-11 181054.png" id="13_a2dsd"]
+[ext_resource type="Texture2D" uid="uid://3iqi34bkq6sk" path="res://textures/layout/Screenshot 2026-04-11 181108.png" id="14_bjujj"]
+[ext_resource type="Texture2D" uid="uid://2ho7bvls3cn4" path="res://textures/layout/Screenshot 2026-04-11 181122.png" id="15_k06vy"]
+[ext_resource type="Texture2D" uid="uid://cg5hrd1i22c3b" path="res://textures/layout/Screenshot 2026-04-11 181140.png" id="16_he18b"]
+[ext_resource type="Texture2D" uid="uid://dqn37rvynkka" path="res://textures/layout/Screenshot 2026-04-11 181154.png" id="17_1siu8"]
+[ext_resource type="Texture2D" uid="uid://cl64hd075wtgt" path="res://textures/layout/Screenshot 2026-04-11 181210.png" id="18_jdt2c"]
+[ext_resource type="Texture2D" uid="uid://bpnjffuylq1yo" path="res://textures/layout/Screenshot 2026-04-11 181254.png" id="19_337rg"]
+[ext_resource type="Texture2D" uid="uid://bcqy2rxohbfl" path="res://textures/layout/Screenshot 2026-04-11 181224.png" id="20_dmco2"]
+[ext_resource type="Texture2D" uid="uid://cujejtirsc8r8" path="res://textures/layout/Screenshot 2026-04-11 181306.png" id="21_levka"]
+[ext_resource type="Texture2D" uid="uid://d2orgfg6hnig3" path="res://textures/layout/Screenshot 2026-04-11 181328.png" id="22_2hsu4"]
+[ext_resource type="Texture2D" uid="uid://dmli6fbefy7dn" path="res://textures/layout/Screenshot 2026-04-11 181346.png" id="23_3lnqv"]
+[ext_resource type="Texture2D" uid="uid://dobugb4sbtcug" path="res://textures/layout/Screenshot 2026-04-11 181415.png" id="24_tq2oc"]
+[ext_resource type="Texture2D" uid="uid://c7surrdlxnn5o" path="res://textures/layout/Screenshot 2026-04-11 181500.png" id="25_61fts"]
+[ext_resource type="Texture2D" uid="uid://b4wy7kvqp0j1x" path="res://textures/layout/Screenshot 2026-04-11 181444.png" id="26_sj872"]
 
 [node name="layout" type="Node2D"]
+scale = Vector2(1.275, 1.275)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(652, 494)
@@ -49,3 +68,93 @@ texture = ExtResource("7_v3yi3")
 position = Vector2(-478, 2825)
 scale = Vector2(2.61, 2.61)
 texture = ExtResource("8_x66tw")
+
+[node name="Sprite2D9" type="Sprite2D" parent="."]
+position = Vector2(4287.84, 1120.78)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("9_4w6f0")
+
+[node name="Sprite2D10" type="Sprite2D" parent="."]
+position = Vector2(4589.02, 1877.65)
+scale = Vector2(1.065, 1.065)
+texture = ExtResource("10_87cvp")
+
+[node name="Sprite2D11" type="Sprite2D" parent="."]
+position = Vector2(4567.06, 2547.45)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("11_hukss")
+
+[node name="Sprite2D12" type="Sprite2D" parent="."]
+position = Vector2(3621.96, 2756.08)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("12_4l2br")
+
+[node name="Sprite2D13" type="Sprite2D" parent="."]
+position = Vector2(5689.41, 2951.37)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("13_a2dsd")
+
+[node name="Sprite2D14" type="Sprite2D" parent="."]
+position = Vector2(7157.65, 2974.12)
+scale = Vector2(1.115, 1.115)
+texture = ExtResource("14_bjujj")
+
+[node name="Sprite2D15" type="Sprite2D" parent="."]
+position = Vector2(8865.1, 2756.86)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("15_k06vy")
+
+[node name="Sprite2D16" type="Sprite2D" parent="."]
+position = Vector2(8497.07, 4251.61)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("16_he18b")
+
+[node name="Sprite2D17" type="Sprite2D" parent="."]
+position = Vector2(10484.5, 4246.91)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("17_1siu8")
+
+[node name="Sprite2D18" type="Sprite2D" parent="."]
+position = Vector2(12458.6, 4238.28)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("18_jdt2c")
+
+[node name="Sprite2D20" type="Sprite2D" parent="."]
+position = Vector2(10577.3, 2912.94)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("19_337rg")
+
+[node name="Sprite2D21" type="Sprite2D" parent="."]
+position = Vector2(12807.1, 2968.63)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("20_dmco2")
+
+[node name="Sprite2D22" type="Sprite2D" parent="."]
+position = Vector2(15071.4, 2364.71)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("21_levka")
+
+[node name="Sprite2D23" type="Sprite2D" parent="."]
+position = Vector2(15071.4, 58.8235)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("22_2hsu4")
+
+[node name="Sprite2D24" type="Sprite2D" parent="."]
+position = Vector2(15071.4, -2209.41)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("23_3lnqv")
+
+[node name="Sprite2D25" type="Sprite2D" parent="."]
+position = Vector2(15063.5, -4476.86)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("24_tq2oc")
+
+[node name="Sprite2D27" type="Sprite2D" parent="."]
+position = Vector2(24996.9, -5817.25)
+scale = Vector2(2.35, 2.35)
+texture = ExtResource("25_61fts")
+
+[node name="Sprite2D26" type="Sprite2D" parent="."]
+position = Vector2(19723.9, -6734.9)
+scale = Vector2(5.77, 5.77)
+texture = ExtResource("26_sj872")
