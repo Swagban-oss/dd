@@ -36,7 +36,7 @@ tile_set = SubResource("TileSet_twj3q")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Player" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("2_g8ic3")]
-position = Vector2(148, -29)
+position = Vector2(144, 4)
 root_room = NodePath("..")
 
 [node name="warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_m1ge5")]
@@ -58,4 +58,4 @@ warp_number = 1
 self_number = 2
 root_room = NodePath("..")
 
-[connection signal="BLASTEMINTOTEENYTINYLITTLEPEECIEES" from="." to="Player" method="intro_cutscene"]
+[connection signal="cutscene" from="." to="Player" method="play_cutscene"]

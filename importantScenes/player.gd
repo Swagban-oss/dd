@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 
+
+
 #speed used for the physics process. basically just the walking speed
 const SPEED = 300.0
 #how fast a dash move goes.
@@ -27,6 +29,7 @@ var wall_bounced = 0
 var starting_coords : Vector2
 #the run value. is added to the base speed value, and is increased when holding the run button
 var run: float
+var run_increase = 0
 #the last recorded non-zero direction the player went
 var last_direction = 1
 #used to count the amount of time the player is on the floor and air respectively. utilized in timing boosts
@@ -39,7 +42,7 @@ var can_boost := false
 var direction
 var jump_higher = 0
 var jumps = 0
-
+var cutscene = 0
 
 var iframes = 0.0
 
@@ -49,23 +52,37 @@ var player_state = "idle"
 func _ready() -> void:
 	root_room.connect("load_check", load_check)
 	
+func _process(delta: float) -> void:
+	velocity += get_gravity() * delta
+	move_and_slide()
+	if cutscene == 0:
+		if is_on_floor():
+			can_boost = true
+			run = 600.0
+			set_physics_process(true)
+			set_process(false)
+
+
 
 func _physics_process(delta: float) -> void:
 	
 	if not DISABLED:
-		$Label.text = str(velocity.x)
+		$Label.text = str(velocity.x + run)
 		$Label2.text = str(run)
 		if not is_on_floor():
 			boost_grace -= 1
 			floor_time = 0
 			air_time += 1
-			
+
+			#if youre pressing the jump button and youre not double jumping, youre jumping higher
+
 			if Input.is_action_pressed("ui_up") and jumps < 2:
 				jump_higher += 1
 				if jump_higher < 10:
 					velocity.y = JUMP_VELOCITY
 				else:
 					velocity += get_gravity() * delta
+			#otherwise, just double jump
 			else:
 				velocity += get_gravity() * delta
 				jump_higher = 0
@@ -76,17 +93,29 @@ func _physics_process(delta: float) -> void:
 			wall_bounce_grace = 0
 			wall_bounce_time = 0
 			jumps = 0
-		
+
+
+#says when the player can boost, so if theyre in the air enough they can, and if theyre on the floor
+#for too long they cant anymore.
 		if air_time > 40:
 			can_boost = true
 		if floor_time > 15:
 			can_boost = false
+
+
+
+
 		# Handle jump.
 		if Input.is_action_just_pressed("ui_up"):
 			if is_on_floor():
 				player_state = "jump"
 				velocity.y = JUMP_VELOCITY
 			jumps += 1
+
+
+
+
+
 		#handle wall bounce
 		if Input.is_action_pressed("primary"):
 			wall_bounce_grace = 15
@@ -101,15 +130,25 @@ func _physics_process(delta: float) -> void:
 					if wall_bounce_time == 0:
 						wall_bounce_time = 15
 						velocity.y = JUMP_VELOCITY
-		
+
+
+
+
+
+
+
 		direction = Input.get_axis("ui_left", "ui_right")
-		
+
+
+
+
+
+
 		if wall_bounced != 0 and wall_bounce_time > 0:
 			wall_bounce_movement()
 		else:
 			normal_movement()
-		#print("last dir" + str(last_direction))
-		#print("bounce" + str(wall_bounced))
+
 		if velocity.x == 0:
 			run = 0
 		if iframes > 0:
@@ -121,19 +160,12 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		
 		wall_bounce_grace -= 1
-		#
-		#$Camera2D.zoom.x = 1.3 - (run/1000)
-		#$Camera2D.zoom.y = 1.3 - (run/2000)
-		$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 1.3 - (run/3000), 0.1)
-		$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 1.3 - (run/3000), 0.1)
-		print(str(last_direction) + "last dir")
-		print(wall_bounced)
+		camera_set()
 		
 	else:
 		position = starting_coords
 		velocity = Vector2.ZERO
-	print(air_time)
-
+		
 func is_near_wall():
 	return $RayCast2D.is_colliding()
 
@@ -142,25 +174,29 @@ func normal_movement():
 		if not direction == 0:
 			last_direction = direction
 			if Input.is_action_just_pressed("run"):
-				
+				if run == 0:
+					run_increase = 100
+				else: 
+					if run_increase < 500:
+						run_increase += 5
 				if is_on_floor():
-					if run > RUN_CAP:
-						pass
-						
+					if (run + run_increase) > RUN_CAP:
+						run = RUN_CAP
 					else:
 						if can_boost:
 							#run += 600.0
-							run = lerp(run, run + 600, 1)
+							run = lerp(run, run + (1200 - (run * 0.5)), 1)
 							velocity.x = direction * (SPEED + run)
 							boost_grace = 0
-						run += 100.0
+						else:
+							run += run_increase
 				else:
 					if air_time > 50:
 						boost_grace = BOOST_GRACE_LENGTH
 			
 			if boost_grace > 0 and is_on_floor():
 				boost_grace = 0
-				run = lerp(run, run + 600, 1)
+				run = lerp(run, run + (1200 - (run * 0.5)), 1)
 				floor_time = 51
 				velocity.x = direction * (SPEED + run)
 		
@@ -214,6 +250,10 @@ func wall_bounce_movement():
 		wall_bounced = 0
 	wall_bounce_time -= 1
 
+func camera_set():
+	$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 1.3 - (run/3000), 0.1)
+	$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 1.3 - (run/3000), 0.1)
+
 func animation():
 		#i would say this is bad coding practice, but short of using an animation tree this is the best i could do.
 		if player_state == "idle":
@@ -242,11 +282,15 @@ func animation():
 			pass
 
 
-
-func intro_cutscene() -> void:
-	velocity.y = 30
-	velocity.x = 1800.0
-	move_and_slide()
+func play_cutscene(cutscene):
+	set_physics_process(false)
+	if cutscene == 0:
+		set_process(false)
+		await get_tree().create_timer(3).timeout
+		set_process(true)
+		velocity.y = -800
+		velocity.x = 900.0
+	
 
 
 

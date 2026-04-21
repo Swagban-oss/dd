@@ -12,6 +12,7 @@ first_room = NodePath("room1")
 position = Vector2(-54, 312)
 root_level = NodePath("..")
 self_id = 0
+warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vector2(1392, 182)])
 
 [node name="room2" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("3_p78wg")]
 position = Vector2(4859, 4167)

@@ -7,7 +7,7 @@ var warp_destination
 var cutscenes : Array
 signal load_check(room_id, _warp_num)
 signal pass_load_info(id, warp_num)
-signal BLASTEMINTOTEENYTINYLITTLEPEECIEES
+signal cutscene(cutscene_id)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,6 +32,8 @@ func room_check(id, warp_num):
 		load_check.emit(id, warp_destination)
 		if self_id == 0:
 			cutscenes[0] = 1
+			cutscene.emit(0)
+			print("sent")
 	else:
 		$TileMapLayer.enabled = false
 		hide()
