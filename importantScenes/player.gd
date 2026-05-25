@@ -185,7 +185,7 @@ func normal_movement():
 					else:
 						if can_boost:
 							#run += 600.0
-							run = lerp(run, run + (1200 - (run * 0.5)), 1)
+							run = lerp(run, run + (900 - (run * 0.5)), 1)
 							velocity.x = direction * (SPEED + run)
 							boost_grace = 0
 						else:
@@ -196,7 +196,7 @@ func normal_movement():
 			
 			if boost_grace > 0 and is_on_floor():
 				boost_grace = 0
-				run = lerp(run, run + (1200 - (run * 0.5)), 1)
+				run = lerp(run, run + (900 - (run * 0.5)), 1)
 				floor_time = 51
 				velocity.x = direction * (SPEED + run)
 		
@@ -221,7 +221,7 @@ func normal_movement():
 			else:
 				#then youre running.
 				player_state = "run"
-				velocity.x = move_toward(velocity.x, direction * (SPEED + run), (run / 3) / (run / 50))
+				velocity.x = move_toward(velocity.x, direction * (SPEED + run), (run / 3) / (run / 200))
 				
 		#if youre in the air...
 		else:
