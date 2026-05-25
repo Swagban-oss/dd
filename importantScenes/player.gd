@@ -283,6 +283,7 @@ func animation():
 
 
 func play_cutscene(cutscene):
+	set_process(false)
 	set_physics_process(false)
 	if cutscene == 0:
 		set_process(false)
