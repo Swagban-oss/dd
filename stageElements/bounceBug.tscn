@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://b32mmk83twi38"]
+
+[ext_resource type="Texture2D" uid="uid://yriuc1nhad4v" path="res://textures/objects/bug_placeholder.png" id="1_2wjwp"]
+[ext_resource type="Script" path="res://stageElements/bounceBug.gd" id="1_psk6c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uty5o"]
+size = Vector2(154.013, 161.727)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_68tf2"]
+radius = 125.575
+
+[node name="BounceBug" type="CharacterBody2D"]
+collision_layer = 16
+script = ExtResource("1_psk6c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(15, 13)
+scale = Vector2(0.77098, 0.837414)
+texture = ExtResource("1_2wjwp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 4)
+scale = Vector2(1.61674, 1.34795)
+shape = SubResource("RectangleShape2D_uty5o")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="bounce" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, -12)
+scale = Vector2(1, 0.764612)
+shape = SubResource("CircleShape2D_68tf2")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

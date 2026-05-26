@@ -138,12 +138,6 @@ func _physics_process(delta: float) -> void:
 
 
 		direction = Input.get_axis("ui_left", "ui_right")
-
-
-
-
-
-
 		if wall_bounced != 0 and wall_bounce_time > 0:
 			wall_bounce_movement()
 		else:
@@ -251,8 +245,8 @@ func wall_bounce_movement():
 	wall_bounce_time -= 1
 
 func camera_set():
-	$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 1.3 - (run/3000), 0.1)
-	$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 1.3 - (run/3000), 0.1)
+	$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 1.1 - (run/3000), 0.1)
+	$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 1.1 - (run/3000), 0.1)
 
 func animation():
 		#i would say this is bad coding practice, but short of using an animation tree this is the best i could do.
@@ -294,7 +288,9 @@ func play_cutscene(cutscene):
 	
 
 
-
+func bug_bounce() -> void:
+	print("bounce")
+	velocity.y = -1200.0
 
 
 

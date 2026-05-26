@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c1fkk1nm1ea2y" path="res://importantScenes/player.tscn" id="2_wj6ut"]
 [ext_resource type="PackedScene" uid="uid://1rb3fqm7yntr" path="res://importantScenes/walk_warp.tscn" id="5_thdso"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f6hu7"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1vije"]
 texture = ExtResource("1_og4jr")
 5:5/size_in_atlas = Vector2i(3, 3)
 5:5/0 = 0
@@ -19,7 +19,7 @@ texture = ExtResource("1_og4jr")
 
 [sub_resource type="TileSet" id="TileSet_h07v2"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_f6hu7")
+sources/0 = SubResource("TileSetAtlasSource_1vije")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q7ty8"]
 radius = 43.8652
@@ -27,7 +27,7 @@ height = 370.252
 
 [node name="room2" type="Node2D"]
 script = ExtResource("1_yh6ta")
-self_id = 1000
+self_id = 1
 warp_position_list = Array[Vector2]([Vector2(553, 75), Vector2(835, 89), Vector2(1162, 331)])
 metadata/_edit_vertical_guides_ = [9244.0]
 
