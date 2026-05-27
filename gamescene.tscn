@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cerh8h753qily"]
+[gd_scene load_steps=5 format=3 uid="uid://cerh8h753qily"]
 
 [ext_resource type="Script" path="res://debug_level.gd" id="1_4x0ec"]
 [ext_resource type="PackedScene" uid="uid://dauvweoiy8jnr" path="res://debugLevelRooms/room_1.tscn" id="2_sk2la"]
 [ext_resource type="PackedScene" uid="uid://cku2xaks78k14" path="res://debugLevelRooms/room_2.tscn" id="3_p78wg"]
+[ext_resource type="PackedScene" uid="uid://ck7tcd74pkgd2" path="res://debugLevelRooms/insect_room.tscn" id="4_d32u1"]
 
 [node name="gamescene" type="Node2D" node_paths=PackedStringArray("first_room")]
 script = ExtResource("1_4x0ec")
@@ -17,3 +18,8 @@ warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vec
 position = Vector2(4859, 4167)
 root_level = NodePath("..")
 warp_position_list = Array[Vector2]([Vector2(553, 75), Vector2(2603, -1764), Vector2(1162, 331)])
+
+[node name="insect_room" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("4_d32u1")]
+position = Vector2(16144, 9267)
+root_level = NodePath("..")
+warp_position_list = Array[Vector2]([Vector2(-480, -2880)])

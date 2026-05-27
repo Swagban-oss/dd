@@ -49,7 +49,7 @@ position = Vector2(1076, 164)
 root_room = NodePath("..")
 
 [node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("6_cvr5e")]
-position = Vector2(5402, 2402)
+position = Vector2(5092, 2406)
 rotation = -1.5713
 scale = Vector2(1.05952, 1.01367)
 warp_zone = 1
