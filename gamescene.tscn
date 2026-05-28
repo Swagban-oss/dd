@@ -17,9 +17,36 @@ warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vec
 [node name="room2" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("3_p78wg")]
 position = Vector2(4859, 4167)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(553, 75), Vector2(2603, -1764), Vector2(1162, 331)])
+warp_position_list = Array[Vector2]([Vector2(25277, -3658), Vector2(2603, -1764)])
 
 [node name="insect_room" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("4_d32u1")]
 position = Vector2(16144, 9267)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(-480, -2880)])
+warp_position_list = Array[Vector2]([Vector2(480, -2880), Vector2(0, 0)])
+
+[node name="Debug" type="Node2D" parent="."]
+position = Vector2(969, 527)
+
+[node name="Button" type="Button" parent="Debug"]
+offset_left = -660.0
+offset_top = -235.0
+offset_right = -523.0
+offset_bottom = -204.0
+text = "TELEPORT!
+"
+
+[node name="LineEdit" type="LineEdit" parent="Debug"]
+offset_left = -712.0
+offset_top = -324.0
+offset_right = -438.0
+offset_bottom = -283.0
+text = "room id"
+
+[node name="LineEdit2" type="LineEdit" parent="Debug"]
+offset_left = -712.0
+offset_top = -287.0
+offset_right = -438.0
+offset_bottom = -246.0
+text = "warp number"
+
+[connection signal="button_down" from="Debug/Button" to="." method="debug_teleport"]

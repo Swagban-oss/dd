@@ -24,7 +24,7 @@ sources/0 = SubResource("TileSetAtlasSource_0twsx")
 
 [node name="room1" type="Node2D"]
 script = ExtResource("1_ppou1")
-warp_position_list = Array[Vector2]([Vector2(606, 66), Vector2(2603, -1764), Vector2(1392, 182)])
+warp_position_list = Array[Vector2]([Vector2(144, 66)])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(-124, 31)
@@ -44,12 +44,8 @@ warp_number = 0
 self_number = 0
 root_room = NodePath("..")
 
-[node name="warp2" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_m1ge5")]
-position = Vector2(1076, 164)
-root_room = NodePath("..")
-
 [node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("6_cvr5e")]
-position = Vector2(5092, 2406)
+position = Vector2(5394, 2516)
 rotation = -1.5713
 scale = Vector2(1.05952, 1.01367)
 warp_zone = 1

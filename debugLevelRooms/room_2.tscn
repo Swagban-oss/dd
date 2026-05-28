@@ -41,13 +41,15 @@ root_room = NodePath("..")
 position = Vector2(25277, -3658)
 warp_zone = 999
 warp_number = 2
-self_number = 2
 root_room = NodePath("..")
 
-[node name="walk_warp" parent="." instance=ExtResource("5_thdso")]
+[node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_thdso")]
 position = Vector2(18895, 1016)
 rotation = 1.5708
 scale = Vector2(154.255, 117.392)
+warp_zone = 2
+self_number = 3
+root_room = NodePath("..")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(0, 83)

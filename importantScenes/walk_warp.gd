@@ -1,8 +1,10 @@
 extends Area2D
 
-
+#warp_zone represents which room youre warping to.
 @export var warp_zone : int
+#warp_number represents which warp in the warpzone youre going to.
 @export var warp_number : int
+#which number warp this is
 @export var self_number : int
 var can_warp := false
 

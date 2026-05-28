@@ -15,3 +15,14 @@ func _process(delta: float) -> void:
 
 func room_load_check(id, warp_num):
 	load_check.emit(id, warp_num)
+
+
+func debug_teleport() -> void:
+	#debug manual room warp, cuz i dont wanna take that many trips.
+	var a = int($Debug/LineEdit.text)
+	var b = int($Debug/LineEdit2.text)
+	
+	if a == null or b == null:
+		print("one or both values null")
+	else:
+		load_check.emit(a, b)
