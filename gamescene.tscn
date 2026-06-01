@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cerh8h753qily"]
+[gd_scene load_steps=6 format=3 uid="uid://cerh8h753qily"]
 
 [ext_resource type="Script" path="res://debug_level.gd" id="1_4x0ec"]
 [ext_resource type="PackedScene" uid="uid://dauvweoiy8jnr" path="res://debugLevelRooms/room_1.tscn" id="2_sk2la"]
 [ext_resource type="PackedScene" uid="uid://cku2xaks78k14" path="res://debugLevelRooms/room_2.tscn" id="3_p78wg"]
 [ext_resource type="PackedScene" uid="uid://ck7tcd74pkgd2" path="res://debugLevelRooms/insect_room.tscn" id="4_d32u1"]
+[ext_resource type="PackedScene" uid="uid://be3di13m3fqcv" path="res://debugLevelRooms/circus_room.tscn" id="5_kk1or"]
 
 [node name="gamescene" type="Node2D" node_paths=PackedStringArray("first_room")]
 script = ExtResource("1_4x0ec")
@@ -12,17 +13,17 @@ first_room = NodePath("room1")
 [node name="room1" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("2_sk2la")]
 position = Vector2(-54, 312)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vector2(1392, 182)])
+warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vector2(1392, 182), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [node name="room2" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("3_p78wg")]
 position = Vector2(4859, 4167)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(25277, -3658), Vector2(2603, -1764)])
+warp_position_list = Array[Vector2]([Vector2(25277, -3658), Vector2(2603, -1764), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [node name="insect_room" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("4_d32u1")]
 position = Vector2(16144, 9267)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(480, -2880), Vector2(0, 0)])
+warp_position_list = Array[Vector2]([Vector2(480, -2880), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [node name="Debug" type="Node2D" parent="."]
 position = Vector2(969, 527)
@@ -48,5 +49,11 @@ offset_top = -287.0
 offset_right = -438.0
 offset_bottom = -246.0
 text = "warp number"
+
+[node name="circus_room" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("5_kk1or")]
+position = Vector2(32400, -453)
+root_level = NodePath("..")
+self_id = 3
+warp_position_list = Array[Vector2]([Vector2(-1490, 849), Vector2(-645, 2086), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [connection signal="button_down" from="Debug/Button" to="." method="debug_teleport"]

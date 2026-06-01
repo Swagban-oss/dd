@@ -39,8 +39,7 @@ root_room = NodePath("..")
 
 [node name="walk_warp2" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_thdso")]
 position = Vector2(25277, -3658)
-warp_zone = 999
-warp_number = 2
+warp_zone = 3
 root_room = NodePath("..")
 
 [node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_thdso")]
@@ -48,7 +47,7 @@ position = Vector2(18895, 1016)
 rotation = 1.5708
 scale = Vector2(154.255, 117.392)
 warp_zone = 2
-self_number = 3
+self_number = 2
 root_room = NodePath("..")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -179,9 +178,9 @@ scale = Vector2(29.1774, 143.56)
 text = "FLOWER"
 
 [node name="Label12" type="Label" parent="text tips"]
-offset_left = 23919.0
+offset_left = 23913.0
 offset_top = -4239.0
-offset_right = 24304.0
+offset_right = 24298.0
 offset_bottom = -4164.0
 rotation = 0.00638449
 scale = Vector2(4.44886, 12.3329)

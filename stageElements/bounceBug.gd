@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED = 500.0
 const JUMP_VELOCITY = -400.0
 
-signal bug_bounce_player()
+signal bug_bounce_player(x, y)
 
 var starting_pos
 var rng = RandomNumberGenerator.new()
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	bug_bounce_player.emit()
+	bug_bounce_player.emit(100, -1200.0)
 
 
 

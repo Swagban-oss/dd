@@ -288,9 +288,10 @@ func play_cutscene(cutscene):
 	
 
 
-func bug_bounce() -> void:
+func bug_bounce(x, y) -> void:
 	print("bounce")
-	velocity.y = -1200.0
+	velocity.x += x
+	velocity.y = y
 
 
 
@@ -331,6 +332,7 @@ func enable():
 	
 	run = 0
 	velocity = Vector2.ZERO
+	velocity.y = -100
 	
 func disable():
 	$Camera2D.enabled = false

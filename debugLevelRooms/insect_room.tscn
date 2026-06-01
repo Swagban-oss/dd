@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=4 uid="uid://ck7tcd74pkgd2"]
+[gd_scene load_steps=9 format=4 uid="uid://ck7tcd74pkgd2"]
 
 [ext_resource type="Script" path="res://room_script.gd" id="1_bnvdq"]
 [ext_resource type="PackedScene" uid="uid://c1fkk1nm1ea2y" path="res://importantScenes/player.tscn" id="2_qmnee"]
 [ext_resource type="Texture2D" uid="uid://bhlw06b2aw5sv" path="res://icon.svg" id="3_0432w"]
 [ext_resource type="PackedScene" uid="uid://b32mmk83twi38" path="res://stageElements/bounceBug.tscn" id="4_n1cwx"]
 [ext_resource type="PackedScene" uid="uid://1rb3fqm7yntr" path="res://importantScenes/walk_warp.tscn" id="5_f67dj"]
+[ext_resource type="PackedScene" uid="uid://2vyghab8bqwd" path="res://stageElements/bigBug.tscn" id="6_u70y3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kmmwf"]
 texture = ExtResource("3_0432w")
@@ -29,6 +30,10 @@ self_id = 2
 [node name="Player" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("2_qmnee")]
 position = Vector2(593, -2884)
 root_room = NodePath("..")
+
+[node name="StaticBody2D" parent="." instance=ExtResource("6_u70y3")]
+position = Vector2(6617, -640)
+scale = Vector2(2.05, 2.05)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(0, 83)
@@ -97,10 +102,13 @@ position = Vector2(2766, 198)
 [node name="BounceBug20" parent="Bugs" instance=ExtResource("4_n1cwx")]
 position = Vector2(3487, 183)
 
-[node name="walk_warp" parent="." instance=ExtResource("5_f67dj")]
-position = Vector2(7210, -2539)
+[node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("5_f67dj")]
+position = Vector2(7142, -3580)
 rotation = -1.56795
-scale = Vector2(-2.95608, 11.755)
+scale = Vector2(-130.642, 12.822)
+warp_zone = 3
+warp_number = 1
+root_room = NodePath("..")
 
 [connection signal="bug_bounce_player" from="Bugs/BounceBug" to="Player" method="bug_bounce"]
 [connection signal="bug_bounce_player" from="Bugs/BounceBug2" to="Player" method="bug_bounce"]
