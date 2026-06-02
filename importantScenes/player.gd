@@ -8,7 +8,7 @@ const SPEED = 300.0
 #how fast a dash move goes.
 const DASH_SPEED = 700.0
 #jump strength. idk why up is negative in godot, but just go with it.
-const JUMP_VELOCITY = -900.0
+const JUMP_VELOCITY = -1100.0
 #maximum run speed
 const RUN_CAP = 2000.0
 #for how long a dash occurs. here i guess its supposed to be 0.1 seconds but times arent really accurate, its longer than that.
@@ -65,10 +65,11 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	set_process(false)
 	
 	if not DISABLED:
 		$Label.text = str(velocity.x + run)
-		$Label2.text = str(run)
+		$Label2.text = str(velocity.y)
 		if not is_on_floor():
 			boost_grace -= 1
 			floor_time = 0
@@ -284,7 +285,7 @@ func play_cutscene(cutscene):
 		await get_tree().create_timer(3).timeout
 		set_process(true)
 		velocity.y = -800
-		velocity.x = 900.0
+		velocity.x = 1000.0
 	
 
 

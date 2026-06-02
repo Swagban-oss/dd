@@ -1,18 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://2vyghab8bqwd"]
+[gd_scene load_steps=4 format=3 uid="uid://2vyghab8bqwd"]
 
 [ext_resource type="Texture2D" uid="uid://cby1q37ihs1av" path="res://textures/objects/Untitled.png" id="1_b2aeb"]
+[ext_resource type="Script" path="res://stageElements/big_bug.gd" id="1_eflip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyo18"]
 size = Vector2(391, 305)
 
 [node name="bigBug" type="Area2D"]
+script = ExtResource("1_eflip")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(305, 261)
 texture = ExtResource("1_b2aeb")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(322.5, 300.5)
 shape = SubResource("RectangleShape2D_gyo18")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

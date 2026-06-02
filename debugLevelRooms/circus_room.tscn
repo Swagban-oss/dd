@@ -1,10 +1,12 @@
-[gd_scene load_steps=9 format=4 uid="uid://be3di13m3fqcv"]
+[gd_scene load_steps=11 format=4 uid="uid://be3di13m3fqcv"]
 
 [ext_resource type="Script" path="res://room_script.gd" id="1_vyv7t"]
 [ext_resource type="Texture2D" uid="uid://bhlw06b2aw5sv" path="res://icon.svg" id="2_hx220"]
 [ext_resource type="PackedScene" uid="uid://c1fkk1nm1ea2y" path="res://importantScenes/player.tscn" id="3_8x0ow"]
 [ext_resource type="PackedScene" uid="uid://1rb3fqm7yntr" path="res://importantScenes/walk_warp.tscn" id="4_ic8n3"]
 [ext_resource type="PackedScene" uid="uid://c4xfjo35oahcx" path="res://importantScenes/warp.tscn" id="5_mik6o"]
+[ext_resource type="PackedScene" uid="uid://da8fwkh0xcqmt" path="res://importantScenes/bouncepad.tscn" id="6_8fq48"]
+[ext_resource type="PackedScene" uid="uid://bj1xy2gh5np8e" path="res://stageElements/circus_bouncer.tscn" id="7_ki1yq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_45lcy"]
 texture = ExtResource("2_hx220")
@@ -33,7 +35,7 @@ tile_map_data = PackedByteArray("AAD9/0MAAAAAAAUAAAD+/0MAAAAAAAUAAAD//0MAAAAAAAU
 tile_set = SubResource("TileSet_mwj4o")
 
 [node name="Player" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("3_8x0ow")]
-position = Vector2(-314, 763)
+position = Vector2(-390, 2146)
 root_room = NodePath("..")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
@@ -45,12 +47,22 @@ shape = SubResource("RectangleShape2D_u8wcm")
 one_way_collision = true
 
 [node name="walk_warp" parent="." node_paths=PackedStringArray("root_room") instance=ExtResource("4_ic8n3")]
-position = Vector2(-1600, 849)
+position = Vector2(-1603, 849)
 scale = Vector2(1, 3.24)
 warp_zone = 1
-warp_number = 4
 root_room = NodePath("..")
 
 [node name="warp" parent="." instance=ExtResource("5_mik6o")]
 position = Vector2(-645, 2086)
 scale = Vector2(19.6403, 4.57511)
+
+[node name="Bouncepad" parent="." instance=ExtResource("6_8fq48")]
+position = Vector2(-393, 2253)
+scale = Vector2(9.72855, 4.92477)
+collision_mask = 4
+velocity_y = -3000.0
+
+[node name="circus_bouncer" parent="." instance=ExtResource("7_ki1yq")]
+position = Vector2(2860, 968)
+
+[connection signal="bounce_player" from="Bouncepad" to="Player" method="bug_bounce"]

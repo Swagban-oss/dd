@@ -31,8 +31,8 @@ self_id = 2
 position = Vector2(593, -2884)
 root_room = NodePath("..")
 
-[node name="StaticBody2D" parent="." instance=ExtResource("6_u70y3")]
-position = Vector2(6617, -640)
+[node name="bigBug" parent="." instance=ExtResource("6_u70y3")]
+position = Vector2(6684, -688)
 scale = Vector2(2.05, 2.05)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -110,6 +110,7 @@ warp_zone = 3
 warp_number = 1
 root_room = NodePath("..")
 
+[connection signal="megabounce" from="bigBug" to="Player" method="bug_bounce"]
 [connection signal="bug_bounce_player" from="Bugs/BounceBug" to="Player" method="bug_bounce"]
 [connection signal="bug_bounce_player" from="Bugs/BounceBug2" to="Player" method="bug_bounce"]
 [connection signal="bug_bounce_player" from="Bugs/BounceBug3" to="Player" method="bug_bounce"]

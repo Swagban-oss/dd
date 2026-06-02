@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bj1xy2gh5np8e"]
+
+[ext_resource type="Texture2D" uid="uid://ber6qtuv3igxn" path="res://textures/objects/circus_bouncer_placeholder.png" id="1_nsvl4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkkoh"]
+size = Vector2(258, 101)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7b1jx"]
+radius = 69.5766
+
+[node name="circus_bouncer" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_nsvl4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -104.5)
+shape = SubResource("RectangleShape2D_jkkoh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, -52)
+scale = Vector2(1.23682, 0.450671)
+shape = SubResource("CircleShape2D_7b1jx")
+one_way_collision = true

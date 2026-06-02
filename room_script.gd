@@ -4,11 +4,9 @@ extends Node2D
 @export var self_id : int
 @export var warp_position_list : Array[Vector2]
 var warp_destination
-var cutscenes : Array
 var DISABLED = false
 signal load_check(room_id, _warp_num)
 signal pass_load_info(id, warp_num)
-signal cutscene(cutscene_id)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -17,8 +15,7 @@ func _ready() -> void:
 		pass_load_info.connect(root_level.room_load_check)
 		#root_level.connect("load_check", room_check)
 		root_level.connect("load_check", room_check)
-		cutscenes.append(0)
-		cutscenes.append(0)
+
 
 
 
@@ -33,10 +30,6 @@ func room_check(id, warp_num):
 		$TileMapLayer.enabled = true
 		show()
 		load_check.emit(id, warp_destination)
-		if self_id == 0:
-			cutscenes[0] = 1
-			cutscene.emit(0)
-			print("sent")
 	else:
 		DISABLED = true
 		$TileMapLayer.enabled = false

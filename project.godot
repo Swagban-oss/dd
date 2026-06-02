@@ -53,4 +53,4 @@ secondary={
 
 [physics]
 
-2d/default_gravity=2000.0
+2d/default_gravity=3000.0

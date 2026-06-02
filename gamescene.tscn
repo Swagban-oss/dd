@@ -16,9 +16,9 @@ root_level = NodePath("..")
 warp_position_list = Array[Vector2]([Vector2(144, 66), Vector2(2603, -1764), Vector2(1392, 182), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [node name="room2" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("3_p78wg")]
-position = Vector2(4859, 4167)
+position = Vector2(4855, 4167)
 root_level = NodePath("..")
-warp_position_list = Array[Vector2]([Vector2(25277, -3658), Vector2(2603, -1764), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
+warp_position_list = Array[Vector2]([Vector2(25167, -3658), Vector2(2603, -1764), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [node name="insect_room" parent="." node_paths=PackedStringArray("root_level") instance=ExtResource("4_d32u1")]
 position = Vector2(16144, 9267)
@@ -54,6 +54,6 @@ text = "warp number"
 position = Vector2(32400, -453)
 root_level = NodePath("..")
 self_id = 3
-warp_position_list = Array[Vector2]([Vector2(-1490, 849), Vector2(-645, 2086), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
+warp_position_list = Array[Vector2]([Vector2(-1490, 849), Vector2(-390, 1900), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 
 [connection signal="button_down" from="Debug/Button" to="." method="debug_teleport"]
