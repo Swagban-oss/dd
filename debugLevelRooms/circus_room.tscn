@@ -63,6 +63,11 @@ collision_mask = 4
 velocity_y = -3000.0
 
 [node name="circus_bouncer" parent="." instance=ExtResource("7_ki1yq")]
-position = Vector2(2860, 968)
+position = Vector2(710, 962)
+collision_mask = 4
+x_speed = 2000
+y_speed = -2000
+z_direction = 1
 
 [connection signal="bounce_player" from="Bouncepad" to="Player" method="bug_bounce"]
+[connection signal="bounce_player" from="circus_bouncer" to="Player" method="set_speed_bounce"]

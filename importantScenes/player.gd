@@ -49,6 +49,7 @@ var iframes = 0.0
 #determines the player state for stuff like animations
 var player_state = "idle"
 
+
 func _ready() -> void:
 	root_room.connect("load_check", load_check)
 	
@@ -67,7 +68,29 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	set_process(false)
 	
+	print(player_state)
 	if not DISABLED:
+		
+		if player_state == "set_bounce":
+			move_and_slide()
+			if is_on_floor():
+				player_state = "i can just name this whatever. suck my dick and balls im working for nasa"
+		else:
+			normal_input(delta)
+		
+		
+		move_and_slide()
+		
+		wall_bounce_grace -= 1
+		camera_set()
+		
+	else:
+		position = starting_coords
+		velocity = Vector2.ZERO
+
+
+
+func normal_input(del):
 		$Label.text = str(velocity.x + run)
 		$Label2.text = str(velocity.y)
 		if not is_on_floor():
@@ -82,10 +105,10 @@ func _physics_process(delta: float) -> void:
 				if jump_higher < 10:
 					velocity.y = JUMP_VELOCITY
 				else:
-					velocity += get_gravity() * delta
+					velocity += get_gravity() * del
 			#otherwise, just double jump
 			else:
-				velocity += get_gravity() * delta
+				velocity += get_gravity() * del
 				jump_higher = 0
 		else:
 			air_time = 0
@@ -147,23 +170,11 @@ func _physics_process(delta: float) -> void:
 		if velocity.x == 0:
 			run = 0
 		if iframes > 0:
-			iframes -= delta
+			iframes -= del
 		if not Input.is_anything_pressed() and run <= 0 and velocity == Vector2.ZERO:
 			player_state = "idle"
 		else:
 			pass
-		move_and_slide()
-		
-		wall_bounce_grace -= 1
-		camera_set()
-		
-	else:
-		position = starting_coords
-		velocity = Vector2.ZERO
-		
-func is_near_wall():
-	return $RayCast2D.is_colliding()
-
 
 func normal_movement():
 		if not direction == 0:
@@ -291,10 +302,14 @@ func play_cutscene(cutscene):
 
 func bug_bounce(x, y) -> void:
 	print("bounce")
-	velocity.x += x
+	run += x
 	velocity.y = y
 
-
+func set_speed_bounce(x, y, z):
+	player_state = "set_bouncing"
+	run = 0
+	velocity.x = x * z
+	velocity.y = y
 
 
 
