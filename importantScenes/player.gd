@@ -60,6 +60,7 @@ func _process(delta: float) -> void:
 		if is_on_floor():
 			can_boost = true
 			run = 600.0
+			
 			set_physics_process(true)
 			set_process(false)
 
@@ -71,10 +72,9 @@ func _physics_process(delta: float) -> void:
 	print(player_state)
 	if not DISABLED:
 		
-		if player_state == "set_bounce":
-			move_and_slide()
-			if is_on_floor():
-				player_state = "i can just name this whatever. suck my dick and balls im working for nasa"
+		if player_state == "set_bouncing":
+			set_bouncing_movement(delta)
+			
 		else:
 			normal_input(delta)
 		
@@ -304,6 +304,15 @@ func bug_bounce(x, y) -> void:
 	print("bounce")
 	run += x
 	velocity.y = y
+
+func set_bouncing_movement(del):
+	velocity += get_gravity() * del
+	move_and_slide()
+	$Camera2D.zoom.x = lerp($Camera2D.zoom.x, 0.3, 0.1)
+	$Camera2D.zoom.y = lerp($Camera2D.zoom.y, 0.3, 0.1)
+	if is_on_floor():
+		run = velocity.x - SPEED
+		player_state = "i can just name this whatever. suck my dick and balls im working for nasa"
 
 func set_speed_bounce(x, y, z):
 	player_state = "set_bouncing"

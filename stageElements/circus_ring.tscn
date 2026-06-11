@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ftfolg48c4v2"]
+
+[ext_resource type="Texture2D" uid="uid://dn1qfgocyc76y" path="res://textures/objects/circus_ring_pl.png" id="1_yrc6h"]
+
+[node name="Circus_ring" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("1_yrc6h")
